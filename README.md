@@ -4,6 +4,8 @@
 
 **Software 0.1.0 · MT-Bench v1.0 Draft**
 
+MT-Bench is an independent evaluator. The future architecture uses limited read-only evidence access and publishes validated, authorized results through a separate public view. The architecture requires Mr. Trader's data, analysis, and trading services to operate independently of MT-Bench availability.
+
 | Approved market | Coverage |
 | --- | --- |
 | MT-Crypto | Digital assets |
@@ -21,7 +23,7 @@ Data quality, intelligence, signals, trading, risk, engineering, and product are
 - [Scope and conceptual architecture](docs/standard/scope.md)
 - [Methodology and fair comparison](docs/standard/methodology.md)
 - [Initial metric definitions](docs/standard/metrics.md)
-- [Evidence and result model](docs/standard/evidence.md)
+- [Evidence, results, and MT-Product Capability Matrix](docs/standard/evidence.md)
 - [Roadmap, governance, and change control](docs/standard/governance.md)
 - [Changelog and decisions](CHANGELOG.md)
 
