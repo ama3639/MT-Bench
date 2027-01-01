@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MT-Bench is a draft multi-market evaluation standard for financial analysis and trading systems.">
+  <title>MT-Bench | Mr. Trader Benchmark</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#overview" data-t="skip">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>MT-Bench</strong></a>
+    <nav aria-label="Sections" data-label="sections">
+      <a href="#overview" aria-current="location"><span aria-hidden="true">▦</span><b data-t="overview">Overview</b></a>
+      <a href="#leaderboard"><span aria-hidden="true">≡</span><b data-t="leaderboard">Leaderboard</b></a>
+      <a href="#markets"><span aria-hidden="true">◇</span><b data-t="markets">Market Benchmarks</b></a>
+      <a href="#intelligence"><span aria-hidden="true">◎</span><b data-t="intelligence">Intelligence Index</b></a>
+      <a href="#methodology"><span aria-hidden="true">≋</span><b data-t="methodology">Methodology</b></a>
+      <a href="#evidence"><span aria-hidden="true">▤</span><b data-t="evidence">Evidence &amp; Results</b></a>
+      <a href="#documentation"><span aria-hidden="true">▱</span><b data-t="documentation">Documentation</b></a>
+      <a href="#roadmap"><span aria-hidden="true">↗</span><b data-t="roadmap">Roadmap</b></a>
+    </nav>
+    <div class="sidebar-foot"><span>MT-Bench v1.0 Draft</span><span>0.1.0</span></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <span data-t="top">Financial systems benchmark</span>
+      <div class="languages" role="group" aria-label="Language" data-label="language">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="fa" lang="fa" aria-pressed="false">فارسی</button>
+      </div>
+    </header>
+    <div class="content">
+      <section id="overview" aria-labelledby="hero-title" tabindex="-1">
+        <div class="hero">
+          <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="hero-copy">
+            <span class="draft"><i></i><bdi>MT-Bench v1.0 Draft</bdi></span>
+            <h1 id="hero-title" data-t="headline">Mr. Trader<br>Benchmark</h1>
+            <p data-t="intro">A multi-market evaluation standard for financial analysis and trading systems.</p>
+            <div class="hero-actions">
+              <a class="primary" href="#leaderboard" data-t="view">View leaderboard</a>
+              <a class="secondary" href="#methodology" data-t="read">Read methodology</a>
+            </div>
+          </div>
+        </div>
+        <div class="facts">
+          <div><strong id="market-count">5</strong><span data-t="marketCount">Approved markets</span></div>
+          <div><strong id="domain-count">7</strong><span data-t="domainCount">Evaluation domains</span></div>
+          <div><strong id="run-count">0</strong><span data-t="runCount">Verified runs</span></div>
+        </div>
+      </section>
+
+      <p id="load-error" class="error" role="alert" hidden></p>
+      <noscript><p>The interactive registry requires JavaScript. <a href="standard/scope.md">Read the standard scope</a>.</p></noscript>
+      <section id="leaderboard" class="section" aria-labelledby="leaderboard-title">
+        <h2 id="leaderboard-title" data-t="leaderboard">Leaderboard</h2>
+        <p class="muted" data-t="boardIntro">Filter the comparison and evidence views by market and system.</p>
+        <div class="panel">
+          <div class="filters">
+            <label><span data-t="market">Market</span><select id="market-filter"><option value="" data-t="allMarkets">All markets</option></select></label>
+            <label><span data-t="system">System</span><select id="system-filter"><option value="" data-t="allSystems">All systems</option></select></label>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Leaderboard" data-label="leaderboard">
+            <table>
+              <thead><tr><th scope="col" data-t="market">Market</th><th scope="col" data-t="system">System</th><th scope="col" data-t="version">Version</th><th scope="col" data-t="mode">Mode</th><th scope="col" data-t="score">Index score</th><th scope="col" data-t="status">Status</th></tr></thead>
+              <tbody id="leaderboard-rows"></tbody>
+            </table>
+          </div>
+          <p id="result-count" class="result-count" role="status"></p>
+        </div>
+      </section>
+
+      <section id="markets" class="section" aria-labelledby="markets-title">
+        <h2 id="markets-title" data-t="markets">Market Benchmarks</h2>
+        <div class="market-grid" id="market-cards"></div>
+      </section>
+
+      <section id="intelligence" class="section" aria-labelledby="index-title">
+        <h2 id="index-title" data-t="intelligence">Intelligence Index</h2>
+        <p class="muted" data-t="indexIntro">The proposed MT Intelligence Index draws on seven evaluation domains. Its formula, weights and acceptance thresholds are pending approval.</p>
+        <ul class="domain-grid" id="domain-list"></ul>
+      </section>
+
+      <section id="methodology" class="section" aria-labelledby="method-title">
+        <h2 id="method-title" data-t="methodology">Methodology</h2>
+        <p class="muted" data-t="methodIntro">A comparison cohort shares data revisions, information cutoffs, test windows, eligible instruments and evaluation rules.</p>
+        <ul class="mode-list" id="mode-list"></ul>
+        <a href="standard/methodology.md" data-t="protocol">Evaluation and comparison protocol</a>
+      </section>
+
+      <section id="evidence" class="section" aria-labelledby="evidence-title">
+        <h2 id="evidence-title" data-t="evidence">Evidence &amp; Results</h2>
+        <div class="panel evidence-panel" id="evidence-content" aria-live="polite">
+          <p class="muted" data-t="emptyEvidence">No evaluation evidence has been published.</p>
+        </div>
+      </section>
+
+      <section id="documentation" class="section" aria-labelledby="docs-title">
+        <h2 id="docs-title" data-t="documentation">Documentation</h2>
+        <div class="doc-grid">
+          <a href="standard/scope.md" data-t="docScope">Scope and architecture</a>
+          <a href="standard/methodology.md" data-t="methodology">Methodology</a>
+          <a href="standard/metrics.md" data-t="docMetrics">Metric definitions</a>
+          <a href="standard/evidence.md" data-t="docEvidence">Evidence and result model</a>
+          <a href="standard/governance.md" data-t="docGov">Governance and roadmap</a>
+          <a href="https://github.com/ama3639/MT-Bench/blob/main/CHANGELOG.md" data-t="changelog">Changelog and decisions</a>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title" data-t="roadmap">Roadmap</h2>
+        <ul class="roadmap-list" id="roadmap-list"></ul>
+      </section>
+      <footer><strong>MT-Bench</strong><bdi>0.1.0 · MT-Bench v1.0 Draft</bdi></footer>
+    </div>
+  </main>
+</body>
+</html>

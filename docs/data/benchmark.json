@@ -1,0 +1,74 @@
+{
+  "softwareVersion": "0.1.0",
+  "standardVersion": "MT-Bench v1.0 Draft",
+  "markets": [
+    {
+      "id": "MT-Crypto",
+      "name": {
+        "en": "Digital assets",
+        "fa": "ارزهای دیجیتال"
+      },
+      "icon": "CR",
+      "detail": {
+        "en": "Exchange and pair coverage",
+        "fa": "پوشش صرافی و جفت‌ارز"
+      },
+      "status": "NOT BENCHMARKED"
+    },
+    {
+      "id": "MT-Gold-IR",
+      "name": {
+        "en": "Iranian gold",
+        "fa": "طلای ایران"
+      },
+      "icon": "IR",
+      "detail": {
+        "en": "Local prices and market sessions",
+        "fa": "قیمت محلی و جلسات بازار"
+      },
+      "status": "NOT BENCHMARKED"
+    },
+    {
+      "id": "MT-Gold-Global",
+      "name": {
+        "en": "Global gold",
+        "fa": "طلای جهانی"
+      },
+      "icon": "AU",
+      "detail": {
+        "en": "Spot and futures instruments",
+        "fa": "ابزارهای نقدی و آتی"
+      },
+      "status": "NOT BENCHMARKED"
+    },
+    {
+      "id": "MT-Forex",
+      "name": {
+        "en": "Foreign exchange",
+        "fa": "فارکس"
+      },
+      "icon": "FX",
+      "detail": {
+        "en": "Currency pairs and venue feeds",
+        "fa": "جفت‌ارزها و خوراک داده"
+      },
+      "status": "NOT BENCHMARKED"
+    },
+    {
+      "id": "MT-TSE",
+      "name": {
+        "en": "Tehran Stock Exchange",
+        "fa": "بورس تهران"
+      },
+      "icon": "TS",
+      "detail": {
+        "en": "Local equities and trading calendar",
+        "fa": "سهام و تقویم معاملاتی"
+      },
+      "status": "NOT BENCHMARKED"
+    }
+  ],
+  "systems": [],
+  "results": [],
+  "evidence": []
+}
