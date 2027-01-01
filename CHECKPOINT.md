@@ -1,6 +1,6 @@
 # Mission checkpoint
 
-Software 0.1.0 · MT-Bench v1.0 Draft
+Software 0.2.0 · MT-Bench v1.0 Draft
 
 ## MT-BENCH-INIT-001
 
@@ -30,3 +30,16 @@ Mission state tracks local verification and remote synchronization separately. L
 | GitHub Pages publication | NOT RUN | Awaiting owner approval under INIT. |
 
 The local delivery receipt in `artifacts/checkpoint.json` records the post-push synchronization status and both SHAs.
+
+## MT-BENCH-PLATFORM-001
+
+| Step | Status | Evidence |
+| --- | --- | --- |
+| Baseline and project scope | PASS | Local and GitHub main matched at `24b76a45b1ad4fe6f7db23dc2b716b075fdde0e4` before development. |
+| Public workspace | PASS | Five markets, seven domains, seven candidate profiles, and empty performance and evidence views checked. Exact cohorts gate comparisons. |
+| Private Admin and offline Engine | PASS | Local SQLite, role controls, file import, SHA-checked replay, Capability Matrix, review, and export implemented. |
+| Automated workflow and security checks | PASS | Ten Django tests covering roles, CSRF, session, throttling, input validation, replay, isolated publication denial, and simulated approval and correction. |
+| Browser and visual review | PASS | Chrome desktop, tablet and mobile previews. Eight analytical renderers exercised with detached test inputs. |
+| Real results, live sources, Scheduler, Pages, deployment and final release | NOT RUN | Owner authorization and operational evidence are outside this mission. |
+
+The [platform runbook](docs/standard/platform.md) describes the local boundary and replay limitations. The local delivery receipt records the final platform SHA comparison and owner acceptance status.

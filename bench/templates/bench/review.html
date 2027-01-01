@@ -1,0 +1,16 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div class="module mt-review">
+  <h2>{{ record }}</h2>
+  <p>{{ summary }}</p>
+  {% for source in sources %}<p>{{ source }}</p>{% endfor %}
+  {% for market in markets %}<p>{{ market }}</p>{% endfor %}
+  {% for release in releases %}<p>{{ release.version }} · {{ release.released }}</p>{% endfor %}
+  {% if metrics %}<ul>{% for metric in metrics %}<li>{{ metric.id }} · {{ metric.value }} {{ metric.unit }} (N={{ metric.denominator }})</li>{% endfor %}</ul>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="button" type="submit">{{ submit }}</button>
+  </form>
+</div>
+{% endblock %}

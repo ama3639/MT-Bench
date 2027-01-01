@@ -1,6 +1,6 @@
 # Methodology and fair comparison
 
-MT-Bench v1.0 Draft · Software 0.1.0
+MT-Bench v1.0 Draft · Software 0.2.0
 
 1. Declare the system version, configuration, supported capabilities, evaluator, protocol version and benchmark mode. For MT-Product, declare the applicable channels, access conditions, tasks, and eligibility in the [Capability Matrix](evidence.md#mt-product-capability-matrix).
 2. Freeze a market manifest containing instruments, venue, sessions, timezone, currency, units, data revision, availability timestamps, eligible keys and date boundaries.

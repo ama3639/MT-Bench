@@ -2,7 +2,7 @@
 
 **Mr. Trader Benchmark** is a multi-market evaluation standard for financial analysis and trading systems. It defines how to measure performance under shared conditions, trace each claim to evidence, and reproduce an evaluation against a declared protocol.
 
-**Software 0.1.0 · MT-Bench v1.0 Draft**
+**Software 0.2.0 · MT-Bench v1.0 Draft**
 
 MT-Bench is an independent evaluator. The future architecture uses limited read-only evidence access and publishes validated, authorized results through a separate public view. The architecture requires Mr. Trader's data, analysis, and trading services to operate independently of MT-Bench availability.
 
@@ -25,6 +25,7 @@ Data quality, intelligence, signals, trading, risk, engineering, and product are
 - [Initial metric definitions](docs/standard/metrics.md)
 - [Evidence, results, and MT-Product Capability Matrix](docs/standard/evidence.md)
 - [Roadmap, governance, and change control](docs/standard/governance.md)
+- [Platform architecture, local Admin and Engine runbook](docs/standard/platform.md)
 - [Changelog and decisions](CHANGELOG.md)
 
 ## Local site
@@ -32,6 +33,8 @@ Data quality, intelligence, signals, trading, risk, engineering, and product are
 From the repository root, run `python -m http.server 8000 --directory docs --bind 127.0.0.1` and open [the local dashboard](http://127.0.0.1:8000/). The static site uses HTML, CSS, JavaScript, and a JSON registry. It offers English and Persian, market and system filters, and separate views for comparison and evaluation evidence.
 
 The Pages source is prepared under `main /docs`. Enable public Pages after owner acceptance of the preview. See the [local validation instructions](tests/README.md).
+
+The private Admin and offline Engine run on local Django and SQLite. Follow the [platform runbook](docs/standard/platform.md#run-locally) to initialize roles and create your own administrator. Public, Admin and Engine can be reviewed independently.
 
 ## License
 

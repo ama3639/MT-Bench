@@ -1,6 +1,6 @@
 # Scope and conceptual architecture
 
-MT-Bench v1.0 Draft · Software 0.1.0
+MT-Bench v1.0 Draft · Software 0.2.0
 
 MT-Bench defines comparable, auditable evaluation of financial analysis and trading systems across markets. It supports independent implementations and partial component submissions.
 

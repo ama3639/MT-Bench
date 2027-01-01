@@ -1,0 +1,29 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block bodyclass %}{{ block.super }} mt-workspace{% endblock %}
+{% block content %}
+{% if counts %}
+<div class="mt-counts">
+  {% for name, count in counts %}
+  <div><strong>{{ count }}</strong><span>{{ name }}</span></div>
+  {% endfor %}
+</div>
+{% endif %}
+<div id="workspace-grid">
+  {% for title, models in groups %}
+  {% if models %}
+  <section class="mt-module">
+    <h2>{{ title }}</h2>
+    <ul>
+      {% for model in models %}
+      <li>
+        {% if model.admin_url %}<a class="mt-model" href="{{ model.admin_url }}">{{ model.name }}</a>{% else %}<span class="mt-model">{{ model.name }}</span>{% endif %}
+        {% if model.add_url %}<a href="{{ model.add_url }}">{% translate "Add" %}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endblock %}

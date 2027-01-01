@@ -1,5 +1,5 @@
 {
-  "softwareVersion": "0.1.0",
+  "softwareVersion": "0.2.0",
   "standardVersion": "MT-Bench v1.0 Draft",
   "markets": [
     {
@@ -68,7 +68,161 @@
       "status": "NOT BENCHMARKED"
     }
   ],
-  "systems": [],
+  "systems": [
+    {
+      "id": "mr-trader",
+      "name": {
+        "en": "Mr. Trader",
+        "fa": "مستر تریدر"
+      },
+      "owner": "",
+      "category": "Financial analytics and trading system",
+      "categoryFa": "سامانه تحلیل و معاملات مالی",
+      "website": "",
+      "sources": [],
+      "architecture": "Unknown",
+      "status": "UNVERIFIED",
+      "identityStatus": "UNVERIFIED",
+      "reviewDate": "2027-01-01",
+      "openness": "",
+      "markets": [],
+      "releases": []
+    },
+    {
+      "id": "trading-central",
+      "name": {
+        "en": "Trading Central",
+        "fa": "تریدینگ سنترال"
+      },
+      "owner": "Trading Central",
+      "category": "Financial research and analytics",
+      "categoryFa": "پژوهش و تحلیل مالی",
+      "website": "https://www.tradingcentral.com/",
+      "sources": [
+        "https://www.tradingcentral.com/press-kit"
+      ],
+      "architecture": "Unknown",
+      "status": "UNVERIFIED",
+      "identityStatus": "PARTIALLY VERIFIED",
+      "reviewDate": "2027-01-01",
+      "openness": "",
+      "markets": [],
+      "releases": []
+    },
+    {
+      "id": "trendspider",
+      "name": {
+        "en": "TrendSpider",
+        "fa": "ترنداسپایدر"
+      },
+      "owner": "TrendSpider",
+      "category": "Market research and strategy platform",
+      "categoryFa": "پژوهش بازار و توسعه راهبرد",
+      "website": "https://trendspider.com/",
+      "sources": [
+        "https://trendspider.com/about/"
+      ],
+      "architecture": "Unknown",
+      "status": "UNVERIFIED",
+      "identityStatus": "PARTIALLY VERIFIED",
+      "reviewDate": "2027-01-01",
+      "openness": "",
+      "markets": [],
+      "releases": []
+    },
+    {
+      "id": "autochartist",
+      "name": {
+        "en": "Autochartist",
+        "fa": "اتوچارتیست"
+      },
+      "owner": "Autochartist",
+      "category": "Market analytics and scanning",
+      "categoryFa": "تحلیل و پایش بازار",
+      "website": "https://www.autochartist.com/",
+      "sources": [
+        "https://www.autochartist.com/"
+      ],
+      "architecture": "Unknown",
+      "status": "UNVERIFIED",
+      "identityStatus": "PARTIALLY VERIFIED",
+      "reviewDate": "2027-01-01",
+      "openness": "",
+      "markets": [],
+      "releases": []
+    },
+    {
+      "id": "tradingagents",
+      "name": {
+        "en": "TradingAgents",
+        "fa": "تریدینگ ایجنتس"
+      },
+      "owner": "Tauric Research",
+      "category": "Multi-agent finance research framework",
+      "categoryFa": "چارچوب چندعاملی پژوهش مالی",
+      "website": "https://github.com/tauricresearch/tradingagents",
+      "sources": [
+        "https://github.com/tauricresearch/tradingagents",
+        "https://github.com/TauricResearch/TradingAgents/releases"
+      ],
+      "architecture": "Unknown",
+      "status": "UNVERIFIED",
+      "identityStatus": "PARTIALLY VERIFIED",
+      "reviewDate": "2027-01-01",
+      "openness": "Public repository",
+      "markets": [],
+      "releases": [
+        {"version": "v1.0.1", "released": "2026-11-25", "source": "https://github.com/TauricResearch/TradingAgents/releases/tag/v1.0.1"},
+        {"version": "v1.0.2", "released": "2026-12-04", "source": "https://github.com/TauricResearch/TradingAgents/releases/tag/v1.0.2"}
+      ]
+    },
+    {
+      "id": "finrl",
+      "name": {
+        "en": "FinRL",
+        "fa": "فین‌آر‌ال"
+      },
+      "owner": "AI4Finance Foundation",
+      "category": "Reinforcement learning research framework",
+      "categoryFa": "چارچوب پژوهشی یادگیری تقویتی",
+      "website": "https://github.com/AI4Finance-Foundation/FinRL",
+      "sources": [
+        "https://github.com/AI4Finance-Foundation/FinRL"
+      ],
+      "architecture": "Unknown",
+      "status": "UNVERIFIED",
+      "identityStatus": "PARTIALLY VERIFIED",
+      "reviewDate": "2027-01-01",
+      "openness": "Public repository",
+      "markets": [],
+      "releases": []
+    },
+    {
+      "id": "finrl-x",
+      "name": {
+        "en": "FinRL-X",
+        "fa": "فین‌آر‌ال ایکس"
+      },
+      "owner": "AI4Finance Foundation",
+      "category": "Quantitative trading research infrastructure",
+      "categoryFa": "زیرساخت پژوهش معاملات کمی",
+      "website": "https://github.com/AI4Finance-Foundation/FinRL-Trading",
+      "sources": [
+        "https://github.com/AI4Finance-Foundation/FinRL-Trading"
+      ],
+      "architecture": "Unknown",
+      "status": "UNVERIFIED",
+      "identityStatus": "PARTIALLY VERIFIED",
+      "reviewDate": "2027-01-01",
+      "openness": "Public repository",
+      "markets": [],
+      "releases": []
+    }
+  ],
+  "references": [
+    {"name": "Alpha Arena", "url": "https://www.nof1.ai/"},
+    {"name": "Artificial Analysis", "url": "https://artificialanalysis.ai/methodology"}
+  ],
   "results": [],
   "evidence": []
 }

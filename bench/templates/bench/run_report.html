@@ -1,0 +1,14 @@
+<div class="mt-run-report">
+  {% if test_only %}<strong class="mt-test-only">{{ scope_label }}</strong>{% endif %}
+  <p><bdi>SHA-256 {{ input_digest }}</bdi></p>
+  {% if computed %}
+  <p>{{ period_label }} · <bdi>{{ computed.start }} – {{ computed.end }}</bdi></p>
+  <ul>
+    {% for metric in computed.metrics %}
+    <li><bdi>{{ metric.id }}</bdi> · <bdi>{{ metric.value }} {{ metric.unit }} · N={{ metric.denominator }}</bdi></li>
+    {% endfor %}
+  </ul>
+  <p>{{ abstentions_label }} · {{ computed.abstentions }}</p>
+  {% if computed.missingMetric %}<p>{{ missing_label }} · {{ computed.missingMetric }}</p>{% endif %}
+  {% endif %}
+</div>

@@ -1,6 +1,6 @@
 # Initial metric definitions
 
-MT-Bench v1.0 Draft · Software 0.1.0
+MT-Bench v1.0 Draft · Software 0.2.0
 
 These are candidate measures. A run declares metric IDs, units, direction, inputs, window and null-handling policy before evaluation. Zero denominators yield unavailable values. Report the denominator and relevant sample size with each aggregate.
 

@@ -5,9 +5,10 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import { createInterface } from "node:readline";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const artifacts = path.join(root, "artifacts");
+const artifacts = path.join(root, "artifacts", "platform-0.2.0");
 await mkdir(artifacts, { recursive: true });
 const profile = await mkdtemp(path.join(artifacts, "chrome-"));
 const source = path.join(root, "docs");
@@ -35,6 +36,19 @@ const browser = spawn(executable, [
   "--headless=new", "--no-first-run", "--disable-background-networking", "--remote-debugging-port=0",
   `--user-data-dir=${profile}`, "about:blank"
 ], { windowsHide: true, stdio: "ignore" });
+const python = process.env.MT_BENCH_TEST_PYTHON;
+const adminPreview = python ? spawn(python, [path.join(root, "tests", "preview_admin.py")], {
+  windowsHide: true, stdio: ["ignore", "pipe", "inherit"]
+}) : null;
+const adminConfig = adminPreview && new Promise((resolve, reject) => {
+  const lines = createInterface({ input: adminPreview.stdout });
+  lines.once("line", line => {
+    try { resolve(JSON.parse(line)); } catch { reject(new Error("Invalid preview handshake")); }
+  });
+  adminPreview.once("error", reject);
+  adminPreview.once("exit", code => reject(new Error(`Admin preview exited with ${code}`)));
+});
+adminConfig?.catch(() => {});
 let launchError;
 browser.on("error", error => { launchError = error; });
 
@@ -42,7 +56,7 @@ let socket;
 const errors = [];
 
 async function until(probe) {
-  for (let attempt = 0; attempt < 80; attempt++) {
+  for (let attempt = 0; attempt < 150; attempt++) {
     const result = await probe();
     if (result) return result;
     await delay(100);
@@ -109,13 +123,24 @@ try {
   assert.deepEqual(await evaluate("[...document.querySelectorAll('#leaderboard-rows tr')].map(row => row.cells[0].textContent)"), markets);
   assert.equal(await evaluate("document.querySelectorAll('#market-cards button').length"), 5);
   assert.equal(await evaluate("document.querySelectorAll('#domain-list li').length"), 7);
-  assert.equal(await evaluate("document.querySelectorAll('main section').length"), 8);
+  assert.equal(await evaluate("document.querySelectorAll('main section').length"), 11);
   assert.equal(await evaluate("document.documentElement.dir"), "ltr");
-  assert.ok(await evaluate("[...document.querySelectorAll('#leaderboard-rows tr')].every(row => row.cells[4].textContent === '—' && row.cells[5].textContent === 'NOT BENCHMARKED')"));
-  assert.equal(await evaluate("document.querySelector('#system-filter').options.length"), 1);
+  assert.ok(await evaluate("[...document.querySelectorAll('#leaderboard-rows tr')].every(row => row.cells[4].textContent === '—' && row.cells[6].textContent === 'NOT BENCHMARKED')"));
+  assert.equal(await evaluate("document.querySelector('#system-filter').options.length"), 8);
+  assert.equal(await evaluate("document.querySelectorAll('#profiles details').length"), 7);
+  assert.ok(await evaluate("document.querySelector('#compare-output').textContent.includes('No comparable verified')"));
+  assert.ok(await evaluate("document.querySelector('#sort-filter option[value=value]').disabled"));
   assert.equal(await evaluate("document.querySelector('#evidence-content p').textContent"), "No evaluation evidence has been published for this selection.");
   assert.ok(await evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth"));
   await saveScreenshot("desktop-en.png");
+  await evaluate("document.querySelector('#theme').click()");
+  assert.equal(await evaluate("document.documentElement.dataset.theme"), "light");
+  await saveScreenshot("desktop-light-en.png");
+  await evaluate("document.querySelector('#theme').click()");
+  await evaluate("document.querySelector('#profile-search').value = 'FinRL-X'; document.querySelector('#profile-search').dispatchEvent(new Event('input'))");
+  assert.equal(await evaluate("document.querySelectorAll('#profiles details').length"), 1);
+  await evaluate("document.querySelector('#evolution-system').value = 'tradingagents'; document.querySelector('#evolution-system').dispatchEvent(new Event('change'))");
+  assert.equal(await evaluate("document.querySelectorAll('#evolution-output .timeline li a').length"), 2);
 
   await evaluate("document.querySelectorAll('.market-card')[1].click()");
   assert.equal(await evaluate("location.hash"), "#leaderboard");
@@ -124,30 +149,95 @@ try {
   await evaluate("document.querySelector('[data-lang=fa]').click()");
   assert.equal(await evaluate("document.documentElement.lang + '/' + document.documentElement.dir"), "fa/rtl");
   assert.equal(await evaluate("document.querySelector('#market-filter').value"), "MT-Gold-IR");
+  assert.ok(await evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth"));
   await send("Page.navigate", { url: address });
   await until(() => evaluate("document.querySelectorAll('#leaderboard-rows tr').length === 5 && document.documentElement.dir === 'rtl'"));
 
-  for (const [width, height] of [[390, 844], [320, 720]]) {
+  for (const [width, height] of [[820, 1024], [390, 844], [320, 720]]) {
     await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: true });
     assert.ok(await evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth"));
-    assert.ok(await evaluate("document.querySelector('.table-wrap').scrollWidth > document.querySelector('.table-wrap').clientWidth"));
+    if (width <= 390) assert.ok(await evaluate("document.querySelector('.table-wrap').scrollWidth > document.querySelector('.table-wrap').clientWidth"));
+    if (width === 820) await saveScreenshot("tablet-fa.png");
+    await evaluate("document.querySelector('[data-lang=en]').click()");
+    assert.ok(await evaluate("document.documentElement.dir === 'ltr' && document.documentElement.scrollWidth === document.documentElement.clientWidth"));
+    await evaluate("document.querySelector('[data-lang=fa]').click()");
   }
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await saveScreenshot("mobile-fa.png");
   await evaluate("document.querySelector('[data-lang=en]').click()");
   assert.ok(await evaluate("document.documentElement.dir === 'ltr' && document.documentElement.scrollWidth === document.documentElement.clientWidth"));
   const documentation = await evaluate("[...document.querySelectorAll('#documentation a')].map(link => link.href).filter(url => url.startsWith(location.origin))");
-  assert.equal(documentation.length, 5);
+  assert.equal(documentation.length, 6);
   for (const url of documentation) {
     const response = await fetch(url);
     assert.equal(response.status, 200);
     assert.match(await response.text(), /^# /);
   }
+  assert.ok(await evaluate(`(() => {
+    const renderer = window.MTAnalysis;
+    const common = {status: "VERIFIED", runId: "isolated", systemId: "isolated", version: "v1", denominator: 3,
+      marketId: "MT-Crypto", mode: "historical", protocolVersion: "qa", protocolDigest: "a", datasetRevision: "a",
+      datasetDigest: "a", start: "2024-01-01", end: "2024-01-02", engine: "qa", id: "qa", unit: "%", value: 15};
+    if (renderer.eligible({evidence: [], results: [common]}).length) return false;
+    if (renderer.eligible({evidence: [common], results: [{...common, datasetDigest: "b"}]}).length) return false;
+    if (renderer.cohortKey(common) === renderer.cohortKey({...common, end: "2024-01-03"})) return false;
+    const rows = ["v1", "v2"].flatMap((version, offset) => ["a","b","c"].map((id, index) =>
+      ({...common, version, id, value: 15 + index + offset})));
+    const host = document.createElement("div");
+    const config = {rows, metric: renderer.metricKey(rows[0]), secondary: renderer.metricKey(rows[1]),
+      names: row => row.version, releases: [{version: "v1", released: "2024-01-01"}, {version: "v2", released: "2024-02-01"}],
+      theme: {text: "#111", grid: "#aaa"}, strings: {language: "en", number: String, noReleases: "empty",
+      release: "versions", delta: "change", points: "pp", empty: "empty"}};
+    return ["bar", "line", "radar", "heat", "scatter", "matrix", "timeline", "versions"].every(type => {
+      renderer.render(host, {...config, type});
+      return type === "timeline" ? host.querySelectorAll("li").length === 2 : host.querySelectorAll("tbody tr").length === 2;
+    });
+  })()`));
+  console.log("PASS desktop 1440px, tablet 820px and mobile 390px/320px, themes and EN/LTR and FA/RTL");
+  console.log("PASS public sections, filters, profiles, empty evidence and eight isolated analytical renderers");
+
+  if (adminConfig) {
+    const preview = await adminConfig;
+    await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+    await send("Page.navigate", { url: `${preview.url}/admin/` });
+    await until(() => evaluate("document.querySelector('#id_username') !== null"));
+    await saveScreenshot("admin-login-en.png");
+    await evaluate(`document.querySelector('#id_username').value = ${JSON.stringify(preview.user)};
+      document.querySelector('#id_password').value = ${JSON.stringify(preview.password)};
+      document.querySelector('#login-form').requestSubmit()`);
+    await until(() => evaluate("document.querySelector('#workspace-grid') !== null"));
+    await saveScreenshot("admin-desktop-en.png");
+    await evaluate("(() => { const button = document.querySelector('.mt-languages button[value=fa]'); button.form.requestSubmit(button); })()");
+    try {
+      await until(() => evaluate("document.documentElement?.dir === 'rtl' && document.documentElement.lang === 'fa'"));
+    } catch (error) {
+      const state = await evaluate("({page: location.pathname, title: document.title, language: document.documentElement?.lang})");
+      throw new Error(`Admin locale did not switch: ${JSON.stringify(state)}`, { cause: error });
+    }
+    assert.ok(await evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth"));
+    await send("Emulation.setDeviceMetricsOverride", { width: 820, height: 1024, deviceScaleFactor: 1, mobile: true });
+    assert.ok(await evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth"));
+    await saveScreenshot("admin-tablet-fa.png");
+    await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    assert.ok(await evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth"));
+    await saveScreenshot("admin-mobile-fa.png");
+    await evaluate("(() => { const button = document.querySelector('.mt-languages button[value=en]'); button.form.requestSubmit(button); })()");
+    await until(() => evaluate("document.documentElement?.lang === 'en'"));
+    assert.ok(await evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth"));
+    await send("Emulation.setDeviceMetricsOverride", { width: 820, height: 1024, deviceScaleFactor: 1, mobile: true });
+    assert.ok(await evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth"));
+    await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+    await send("Page.navigate", { url: `${preview.url}/admin/bench/run/${preview.run}/change/` });
+    await until(() => evaluate("document.body?.textContent.includes('Replay complete')"));
+    await saveScreenshot("engine-run-en.png");
+    console.log("PASS private Admin browser login, EN/FA desktop/tablet/mobile and Engine run evidence view");
+  } else {
+    console.log("SKIP private browser preview, MT_BENCH_TEST_PYTHON is unset");
+  }
   assert.deepEqual(errors, []);
-  console.log("PASS desktop 1440px and mobile 390px/320px, EN/LTR and FA/RTL");
-  console.log("PASS eight sections, market filter, system control, five local docs, empty evidence and scores");
 } finally {
   socket?.close();
   browser.kill();
+  adminPreview?.kill();
   server.close();
 }

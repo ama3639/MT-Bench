@@ -1,14 +1,15 @@
 # Roadmap and governance
 
-MT-Bench v1.0 Draft · Software 0.1.0
+MT-Bench v1.0 Draft · Software 0.2.0
 
-| Phase | State in 0.1.0 |
+| Phase | State in 0.2.0 |
 | --- | --- |
 | Draft scope, methodology and initial metric catalog | Implemented |
 | Static bilingual website | Implemented for preview |
 | Public Pages publication | Pending owner approval |
 | Metric thresholds, formula and index weights | Pending owner decision |
 | Independent architecture and MT-Product Capability Matrix | Documented in MT-BENCH-ARCH-001 |
+| Public workspace, private Admin and offline Engine | Implemented for local preview |
 | Automated evidence collection, evaluation and refresh | Planned |
 | First evidence-backed pilot and reproduction review | Not run |
 | Cross-system comparisons and public results | Not run |

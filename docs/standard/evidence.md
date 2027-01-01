@@ -1,6 +1,6 @@
 # Evidence and result model
 
-MT-Bench v1.0 Draft · Software 0.1.0
+MT-Bench v1.0 Draft · Software 0.2.0
 
 | Record | Required fields |
 | --- | --- |
@@ -49,4 +49,4 @@ Record an absent optional channel as an availability finding for MT-Product. Tra
 
 ## Current dashboard registry
 
-The dashboard registry under `docs/data/benchmark.json` contains approved markets and initial status. Future system entries use stable IDs and display names. Comparison rows reference system and market IDs and may include a system version, mode and run ID. Evidence entries reference a run ID, market and system, test date, protocol revision and public artifact URL when available. Use the run and metric record definitions in this document for the complete evidence model. Add scored and charted presentation when there is verified evidence and a corresponding approved metric protocol.
+The dashboard registry under `docs/data/benchmark.json` contains approved markets and candidate identity records. It can display measurements by system, version, market, mode and cohort when linked to a verified evidence record. The [platform runbook](platform.md) describes the offline runner and restricted publication export. Use the run and metric record definitions in this document for the complete evidence model.

@@ -6,6 +6,7 @@
   <meta name="description" content="MT-Bench is a draft multi-market evaluation standard for financial analysis and trading systems.">
   <title>MT-Bench | Mr. Trader Benchmark</title>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="analysis.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -15,6 +16,9 @@
     <nav aria-label="Sections" data-label="sections">
       <a href="#overview" aria-current="location"><span aria-hidden="true">▦</span><b data-t="overview">Overview</b></a>
       <a href="#leaderboard"><span aria-hidden="true">≡</span><b data-t="leaderboard">Leaderboard</b></a>
+      <a href="#registry"><span aria-hidden="true">⊞</span><b data-t="registry">Competitor Registry</b></a>
+      <a href="#comparison"><span aria-hidden="true">⇄</span><b data-t="comparison">System Comparison</b></a>
+      <a href="#evolution"><span aria-hidden="true">↗</span><b data-t="evolution">Model &amp; Version Evolution</b></a>
       <a href="#markets"><span aria-hidden="true">◇</span><b data-t="markets">Market Benchmarks</b></a>
       <a href="#intelligence"><span aria-hidden="true">◎</span><b data-t="intelligence">Intelligence Index</b></a>
       <a href="#methodology"><span aria-hidden="true">≋</span><b data-t="methodology">Methodology</b></a>
@@ -22,14 +26,17 @@
       <a href="#documentation"><span aria-hidden="true">▱</span><b data-t="documentation">Documentation</b></a>
       <a href="#roadmap"><span aria-hidden="true">↗</span><b data-t="roadmap">Roadmap</b></a>
     </nav>
-    <div class="sidebar-foot"><span>MT-Bench v1.0 Draft</span><span>0.1.0</span></div>
+    <div class="sidebar-foot"><span>MT-Bench v1.0 Draft</span><span>0.2.0</span></div>
   </aside>
   <main>
     <header class="topbar">
       <span data-t="top">Financial systems benchmark</span>
+      <div class="presentation-controls">
+      <button class="theme" type="button" id="theme" data-t="theme">Theme</button>
       <div class="languages" role="group" aria-label="Language" data-label="language">
         <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="fa" lang="fa" aria-pressed="false">فارسی</button>
+      </div>
       </div>
     </header>
     <div class="content">
@@ -38,7 +45,7 @@
           <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="hero-copy">
             <span class="draft"><i></i><bdi>MT-Bench v1.0 Draft</bdi></span>
-            <h1 id="hero-title" data-t="headline">Mr. Trader<br>Benchmark</h1>
+            <h1 id="hero-title" data-t="headline">MT-Bench</h1>
             <p data-t="intro">A multi-market evaluation standard for financial analysis and trading systems.</p>
             <div class="hero-actions">
               <a class="primary" href="#leaderboard" data-t="view">View leaderboard</a>
@@ -50,6 +57,9 @@
           <div><strong id="market-count">5</strong><span data-t="marketCount">Approved markets</span></div>
           <div><strong id="domain-count">7</strong><span data-t="domainCount">Evaluation domains</span></div>
           <div><strong id="run-count">0</strong><span data-t="runCount">Verified runs</span></div>
+          <div><strong id="system-count">0</strong><span data-t="systemCount">Registered candidates</span></div>
+          <div><strong id="release-count">0</strong><span data-t="releaseCount">Recorded releases</span></div>
+          <div><strong id="evidence-count">0</strong><span data-t="evidenceCount">Published evidence records</span></div>
         </div>
       </section>
 
@@ -62,14 +72,51 @@
           <div class="filters">
             <label><span data-t="market">Market</span><select id="market-filter"><option value="" data-t="allMarkets">All markets</option></select></label>
             <label><span data-t="system">System</span><select id="system-filter"><option value="" data-t="allSystems">All systems</option></select></label>
+            <label><span data-t="version">Version</span><select id="version-filter"></select></label>
+            <label><span data-t="mode">Mode</span><select id="mode-filter"></select></label>
+            <label><span data-t="metric">Metric</span><select id="metric-filter"></select></label>
+            <label><span data-t="cohort">Comparison cohort</span><select id="cohort-filter"></select></label>
+            <label><span data-t="sort">Sort</span><select id="sort-filter"></select></label>
           </div>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Leaderboard" data-label="leaderboard">
             <table>
-              <thead><tr><th scope="col" data-t="market">Market</th><th scope="col" data-t="system">System</th><th scope="col" data-t="version">Version</th><th scope="col" data-t="mode">Mode</th><th scope="col" data-t="score">Index score</th><th scope="col" data-t="status">Status</th></tr></thead>
+              <thead><tr><th scope="col" data-t="market">Market</th><th scope="col" data-t="system">System</th><th scope="col" data-t="version">Version</th><th scope="col" data-t="mode">Mode</th><th scope="col" data-t="score">Metric and value</th><th scope="col" data-t="period">Evaluation period</th><th scope="col" data-t="status">Status</th><th scope="col" data-t="evidence">Evidence</th></tr></thead>
               <tbody id="leaderboard-rows"></tbody>
             </table>
           </div>
           <p id="result-count" class="result-count" role="status"></p>
+        </div>
+      </section>
+
+      <section id="registry" class="section" aria-labelledby="registry-title">
+        <h2 id="registry-title" data-t="registry">Competitor Registry</h2>
+        <label class="search-profile"><span data-t="search">Search profiles</span><input id="profile-search" type="search"></label>
+        <div class="profile-grid" id="profiles"></div>
+      </section>
+      <section id="comparison" class="section" aria-labelledby="comparison-title">
+        <h2 id="comparison-title" data-t="comparison">System Comparison</h2>
+        <p class="muted" data-t="comparisonIntro">Choose systems and a common cohort to compare verified measurements.</p>
+        <div class="panel analysis-panel">
+          <fieldset id="compare-systems"><legend data-t="systems">Systems</legend></fieldset>
+          <div class="analysis-controls">
+            <label><span data-t="cohort">Comparison cohort</span><select id="compare-cohort"></select></label>
+            <label><span data-t="chart">View</span><select id="compare-chart"></select></label>
+            <label><span data-t="metric">Metric</span><select id="compare-metric"></select></label>
+            <label hidden><span data-t="secondaryMetric">Second metric</span><select id="compare-secondary"></select></label>
+          </div>
+          <div id="compare-output" aria-live="polite" class="analysis-output"></div>
+        </div>
+      </section>
+      <section id="evolution" class="section" aria-labelledby="evolution-title">
+        <h2 id="evolution-title" data-t="evolution">Model &amp; Version Evolution</h2>
+        <div class="panel analysis-panel">
+          <div class="analysis-controls">
+            <label><span data-t="system">System</span><select id="evolution-system"></select></label>
+            <label><span data-t="cohort">Comparison cohort</span><select id="evolution-cohort"></select></label>
+            <label><span data-t="chart">View</span><select id="evolution-chart"></select></label>
+            <label><span data-t="metric">Metric</span><select id="evolution-metric"></select></label>
+          </div>
+          <div id="evolution-output" aria-live="polite" class="analysis-output"></div>
         </div>
       </section>
 
@@ -106,15 +153,18 @@
           <a href="standard/metrics.md" data-t="docMetrics">Metric definitions</a>
           <a href="standard/evidence.md" data-t="docEvidence">Evidence and result model</a>
           <a href="standard/governance.md" data-t="docGov">Governance and roadmap</a>
+          <a href="standard/platform.md" data-t="platformDoc">Platform architecture and runbook</a>
           <a href="https://github.com/ama3639/MT-Bench/blob/main/CHANGELOG.md" data-t="changelog">Changelog and decisions</a>
         </div>
+        <h3 data-t="references">Benchmark references</h3>
+        <div class="reference-links" id="references"></div>
       </section>
 
       <section id="roadmap" class="section" aria-labelledby="roadmap-title">
         <h2 id="roadmap-title" data-t="roadmap">Roadmap</h2>
         <ul class="roadmap-list" id="roadmap-list"></ul>
       </section>
-      <footer><strong>MT-Bench</strong><bdi>0.1.0 · MT-Bench v1.0 Draft</bdi></footer>
+      <footer><strong>MT-Bench</strong><bdi>0.2.0 · MT-Bench v1.0 Draft</bdi></footer>
     </div>
   </main>
 </body>

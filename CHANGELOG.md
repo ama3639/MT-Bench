@@ -1,5 +1,12 @@
 # Changelog and decision log
 
+## 0.2.0 · MT-Bench v1.0 Draft
+
+- Expand Public with candidate profiles, comparison cohorts, analytical views, version history, and light and dark themes.
+- Add the loopback Admin, local evidence import, offline replay, review stages, and restricted publication export.
+- Add SHA-checked evidence snapshots, role checks, correction lineage and an audit trail.
+- Preserve the five markets and seven domains. Composite scoring and operational benchmarks remain pending.
+
 ## 0.1.0 · MT-Bench v1.0 Draft
 
 - Adopt the five market identifiers and seven evaluation domains defined in the scope.
